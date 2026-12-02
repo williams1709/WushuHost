@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WushuHost — Login</title>
+<style>
+:root{--bg:#080b14;--panel:#101625;--border:#29344b;--purple:#9270ff;--muted:#8793aa;--text:#f4f6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 8%,rgba(108,82,255,.22),transparent 42%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.site-nav{height:82px;padding:0 max(7%,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;background:#111821;border-bottom:1px solid #263342}
+.site-brand{color:var(--purple);font-size:27px;font-weight:800;letter-spacing:-.7px;text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:#d1d5db;font-size:14px;text-decoration:none;transition:color .18s ease}
+.nav-links a:hover{color:var(--purple)}
+.page{max-width:1200px;margin:0 auto;padding:0 24px 70px}
+.hero{text-align:center;padding:88px 16px 42px;background:radial-gradient(ellipse at top,rgba(64,48,128,.22),transparent 65%)}
+.hero h1{margin:0;font-size:clamp(42px,6.5vw,72px);line-height:1.08;letter-spacing:-2.2px;font-weight:800}
+.hero h1 span{display:block;color:var(--purple)}
+.hero p{max-width:700px;margin:22px auto 28px;color:#a7b0c1;font-size:18px;line-height:1.65}
+.auth-section{display:flex;justify-content:center;padding:0 0 50px;scroll-margin-top:24px}
+.panel{width:min(430px,100%);padding:30px 32px;background:#101625;border:1px solid #303b52;border-radius:17px;box-shadow:0 20px 70px #0008}
+.panel-eyebrow{margin:0 0 10px;color:#a58cff;font-size:10px;font-weight:800;letter-spacing:2px}
+.panel h2{margin:0 0 8px;font-size:26px;letter-spacing:-.6px}
+.panel-description{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.5}
+label{display:block;margin:17px 0 8px;font-size:13px;color:#d1d8e6}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #29344b;background:#080e1b;color:white;font-size:15px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9270ff22}
+button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:9px;background:var(--purple);color:white;font-weight:750;font-size:15px;cursor:pointer;transition:filter .18s ease,transform .18s ease}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait}
+#message,#registerMessage{margin-top:14px;font-size:14px;min-height:18px}
+#message{color:#ff8495}
+a.inline-link{color:#b9a7ff;text-decoration:none}
+a.inline-link:hover{text-decoration:underline}
+.small{margin-top:18px;text-align:center;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 92px}
+.stat-card,.feature-card{background:#111821;border:1px solid #263342;border-radius:13px}
+.stat-card{padding:22px 18px;text-align:center}
+.stat-card strong{display:block;margin-bottom:8px;color:var(--purple);font-size:26px}
+.stat-card span{color:#9ca3af;font-size:14px}
+.features{padding:0 12px}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{margin:0 0 10px;font-size:32px}
+.section-heading p{margin:0;color:#9ca3af;font-size:16px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.feature-card{padding:24px 22px;min-height:180px}
+.feature-card h3{margin:0 0 12px;color:#b9a7ff;font-size:18px}
+.feature-card p{margin:0;color:#aab3c4;font-size:14px;line-height:1.65}
+footer{margin-top:70px;padding-top:25px;border-top:1px solid #263342;color:#737d8b;text-align:center;font-size:12px}
+@media(max-width:850px){.stats,.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:70px}}
+@media(max-width:600px){.site-nav{height:auto;min-height:76px;padding:16px 20px;align-items:flex-start;flex-direction:column}.nav-links{width:100%;justify-content:space-between;gap:12px}.nav-links a{font-size:13px}.page{padding:0 16px 48px}.hero{padding:58px 4px 34px}.hero h1{font-size:clamp(38px,11vw,54px);letter-spacing:-1.3px}.hero p{font-size:15px;margin:18px auto 24px}.panel{padding:26px 22px}.stats,.feature-grid{grid-template-columns:1fr 1fr;gap:12px}.stat-card{padding:18px 10px}.stat-card strong{font-size:23px}.feature-card{padding:18px 15px;min-height:0}.features{padding:0}}
+@media(max-width:380px){.nav-links{gap:8px}.nav-links a{font-size:12px}.stats,.feature-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+<a class="site-brand" href="#top">WushuHost</a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="#top">Home</a>
+<a href="#features">Features</a>
+<a href="#loginPanel" id="navLogin">Login</a>
+<a href="#register" id="navRegister">Register</a>
+</nav>
+</header>
+<main id="top" class="page">
+<section class="hero">
+<h1>Your Minecraft Server.<span>Your Rules.</span></h1>
+</section>
+<section class="auth-section" id="loginPanel">
+<div class="panel">
+<div class="panel-eyebrow">WUSHUHOST ACCOUNT</div>
+<h2 id="pageHeading">Welcome back</h2>
+<p class="panel-description" id="pageDescription">Sign in to manage your Minecraft server.</p>
+<form id="loginForm">
+<label for="username">Username</label>
+<input id="username" autocomplete="username" required maxlength="24">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button id="submit" type="submit">Sign in</button>
+<div id="message" role="alert"></div>
+</form>
+<div class="small">New to WushuHost? <a class="inline-link" href="#register" id="registerLink">Create an account</a></div>
+<form id="registerForm" hidden>
+<label for="newUsername">Username (3–24 characters)</label>
+<input id="newUsername" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required>
+<label for="newPassword">Password (at least 12 characters)</label>
+<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required>
+<button id="registerSubmit" type="submit">Create Account</button>
+<div id="registerMessage" role="status" aria-live="polite"></div>
+</form>
+<div class="small" id="backToLogin" hidden><a class="inline-link" href="#loginPanel">Back to sign in</a></div>
+</div>
+</section>
+<section class="stats" aria-label="WushuHost overview">
+<div class="stat-card"><strong>Java</strong><span>Minecraft edition</span></div>
+<div class="stat-card"><strong>Bedrock</strong><span>Crossplay support</span></div>
+<div class="stat-card"><strong>Server</strong><span>Start and stop controls</span></div>
+<div class="stat-card"><strong>Owner</strong><span>Account and permission tools</span></div>
+</section>
+<section class="features" id="features">
+<div class="section-heading"><h2>Why Choose WushuHost?</h2><p>Everything you need to manage your Minecraft server.</p></div>
+<div class="feature-grid">
+<article class="feature-card"><h3>Server Controls</h3><p>Start, stop, and monitor the Wushu Gang server from one place.</p></article>
+<article class="feature-card"><h3>Java + Bedrock</h3><p>Manage the server with its existing crossplay setup.</p></article>
+<article class="feature-card"><h3>Account Permissions</h3><p>Owners can manage dashboard access and user permissions.</p></article>
+<article class="feature-card"><h3>Login Activity</h3><p>Review recent successful and failed sign-in attempts.</p></article>
+</div>
+</section>
+<footer>WUSHUHOST · YOUR WORLD. YOUR RULES. · CONTROL PANEL</footer>
+</main>
+<script>
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const registerForm=document.getElementById("registerForm");
+const registerMessage=document.getElementById("registerMessage");
+const registerLink=document.getElementById("registerLink");
+const backToLogin=document.getElementById("backToLogin");
+const pageHeading=document.getElementById("pageHeading");
+const pageDescription=document.getElementById("pageDescription");
+const loginPanel=document.getElementById("loginPanel");
+const navLogin=document.getElementById("navLogin");
+const navRegister=document.getElementById("navRegister");
+async function readApiResponse(response){
+ const contentType=response.headers.get("content-type")||"";
+ if(!contentType.toLowerCase().includes("application/json")){
+  throw new Error(`WushuHost returned a web page (HTTP ${response.status}) instead of API data. Restart the website from C:\\WushuHost\\website and try again.`);
+ }
+ return response.json();
+}
+function showRegister(event){
+ if(event)event.preventDefault();
+ form.hidden=true;registerLink.parentElement.hidden=true;
+ registerForm.hidden=false;backToLogin.hidden=false;registerMessage.textContent="";
+ pageHeading.textContent="Create your account";
+ pageDescription.textContent="Register to access your WushuHost dashboard.";
+ loginPanel.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function showLogin(event){
+ if(event)event.preventDefault();
+ registerForm.hidden=true;backToLogin.hidden=true;
+ form.hidden=false;registerLink.parentElement.hidden=false;message.textContent="";
+ pageHeading.textContent="Welcome back";
+ pageDescription.textContent="Sign in to manage your Minecraft server.";
+ loginPanel.scrollIntoView({behavior:"smooth",block:"center"});
+}
+registerLink.addEventListener("click",showRegister);
+navRegister.addEventListener("click",showRegister);
+backToLogin.querySelector("a").addEventListener("click",showLogin);
+navLogin.addEventListener("click",showLogin);
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=document.getElementById("submit");
+ button.disabled=true;
+ message.textContent="Signing in...";
+ try{
+  const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({username:document.getElementById("username").value,password:document.getElementById("password").value})});
+  const data=await readApiResponse(response);
+  if(!response.ok) throw new Error(data.error||"Login failed.");
+  location.replace("/");
+ }catch(error){message.textContent=error.message;button.disabled=false;}
+});
+registerForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=document.getElementById("registerSubmit");
+ button.disabled=true;registerMessage.style.color="#9270ff";registerMessage.textContent="Creating account...";
+ try{
+  const response=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({username:document.getElementById("newUsername").value,password:document.getElementById("newPassword").value})});
+  const data=await readApiResponse(response);
+  if(!response.ok) throw new Error(data.error||"Could not create account.");
+  document.getElementById("username").value=document.getElementById("newUsername").value;
+  document.getElementById("password").value="";registerForm.reset();
+  showLogin();
+  message.style.color="#9270ff";message.textContent="Account created. Sign in to continue.";
+ }catch(error){registerMessage.style.color="#ff8495";registerMessage.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+</script>
+</body>
+</html>

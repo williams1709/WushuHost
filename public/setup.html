@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WushuHost — Owner Setup</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 0%,rgba(108,82,255,.2),transparent 45%),#080b14;color:#f4f6ff;font-family:Inter,Segoe UI,Arial,sans-serif}
+.panel{width:min(440px,calc(100% - 32px));padding:34px;background:#101625;border:1px solid rgba(255,255,255,.09);border-radius:18px}
+h1{margin:0 0 8px;font-size:27px}
+p{color:#8793aa;line-height:1.5}
+label{display:block;margin:17px 0 8px;font-size:13px;color:#cbd3e5}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #29344b;background:#080e1b;color:white;font-size:15px}
+button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:9px;background:#805cff;color:white;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+#message{margin-top:16px;color:#ff8495;font-size:14px;min-height:18px}
+a{color:#a993ff;text-decoration:none}
+.brand{color:#a993ff;font-size:13px;letter-spacing:2px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main class="panel">
+<div class="brand">WUSHUHOST</div>
+<h1>Owner account setup</h1>
+<p>Create the first administrator account. This setup can only succeed once.</p>
+<form id="setupForm">
+<label for="token">Private setup token</label>
+<input id="token" type="password" required autocomplete="off">
+<label for="username">Choose your username</label>
+<input id="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]+" autocomplete="username">
+<label for="password">Choose a password</label>
+<input id="password" type="password" required minlength="12" autocomplete="new-password">
+<label for="confirm">Confirm password</label>
+<input id="confirm" type="password" required minlength="12" autocomplete="new-password">
+<button id="submit" type="submit">Create Owner account</button>
+<div id="message" role="alert"></div>
+</form>
+<div style="margin-top:20px;font-size:13px"><a href="/login.html">Back to login</a></div>
+</main>
+<script>
+document.getElementById("setupForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const message=document.getElementById("message");
+ const button=document.getElementById("submit");
+ const password=document.getElementById("password").value;
+ if(password!==document.getElementById("confirm").value){message.textContent="Passwords do not match.";return;}
+ button.disabled=true;
+ message.textContent="Creating Owner account...";
+ try{
+  const response=await fetch("/api/auth/setup-owner",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({token:document.getElementById("token").value,username:document.getElementById("username").value,password})});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||"Setup failed.");
+  location.replace("/");
+ }catch(error){message.textContent=error.message;button.disabled=false;}
+});
+</script>
+</body>
+</html>
