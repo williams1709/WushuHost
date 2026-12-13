@@ -7,7 +7,8 @@ const { spawn } = require("child_process");
 const multer = require("multer");
 
 const app = express();
-const PORT = 3000;
+app.set("trust proxy", "loopback");
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: "10kb" }));
 require('./auth')(app);

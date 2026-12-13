@@ -1,27 +1,61 @@
+# Dependencies
 node_modules/
-.env*
-data/
-backups/
-.vscode/
-*.log
-*.bak
-*.bak.*
-*.backup
-*.backup-*
-*.before-*
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
 *.pem
 *.key
 *.crt
+*.cer
 *.p12
 *.pfx
-*.sqlite
-*.sqlite3
-*.db
+*.keystore
+*.jks
 
+# Application data and personal information
+/data/
+data/
+users.json
+login-activity.json
+sessions/
+uploads/
+
+# Minecraft server data and binaries
+**/world/
+**/worlds/
+**/world_nether/
+**/world_the_end/
+**/plugins/
+**/plugins/**
+*.jar
+*.mcworld
+
+# Cloudflare tunnel credentials and bundled executable
+**/cert.pem
+**/cert.json
+**/cloudflared*.json
+tools/cloudflared.exe
+
+# Backups, logs, and temporary files
+backups/
+*.backup
+*.backup-*
+*.bak
+*.bak.*
+*.before-*
+*.log
+*.tmp
+*.temp
+*.swp
+*.old
+
+# Local editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Additional backup naming patterns
 *backup*
 *.bak*
-
-*backup*
-*.bak*
-
-/tools/
