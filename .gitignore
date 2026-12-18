@@ -59,3 +59,6 @@ Thumbs.db
 # Additional backup naming patterns
 *backup*
 *.bak*
+
+# Local Netlify folder
+.netlify

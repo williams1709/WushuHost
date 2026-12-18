@@ -1,0 +1,10 @@
+# WushuHost on Netlify
+#
+# The repository has no build step: the deployable site is the static landing
+# page in `docs/`. The Express control panel (server.js + public/) controls a
+# Minecraft server on a local Windows machine (local file paths, spawning Java,
+# RCON on 127.0.0.1), so it is meant to be run locally with `npm start` and is
+# not deployed here.
+[build]
+  publish = "docs"
+  command = ""
