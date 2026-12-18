@@ -1,4 +1,4 @@
-# Dependencies
+﻿# Dependencies
 node_modules/
 
 # Local secrets and environment files
@@ -62,3 +62,6 @@ Thumbs.db
 
 # Local Netlify folder
 .netlify
+
+# WushuHost HA private backups
+ha/backups/
